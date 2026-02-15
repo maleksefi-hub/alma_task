@@ -1,0 +1,456 @@
+id: ai_basics
+title: "AI Basics — Very Beginner Missions (V1)"
+version: "1.0"
+language: en
+audience: "Very beginner (no math)"
+design_goals:
+  - "Learn by interaction: short questions, justification, revision"
+  - "Reactivity: detect typical errors and follow up (help/critic/builder)"
+  - "Expected formats: short and structured answers"
+
+tracks:
+  - id: basics
+    title: "AI Basics (level 0)"
+    description: "Understand classification, regression, data, metrics. No math."
+
+    families:
+
+      # ==========================================================
+      # 1) CLASSIFICATION
+      # ==========================================================
+      - id: cls_intro
+        title: "Classification (beginner)"
+        description: "Predict a category (e.g., spam / not spam)."
+        missions:
+
+          - id: ai_cls_001
+            title: "Classification vs Regression"
+            level: very_beginner
+            domain: ai
+            story: "You read a need and want to identify what type of ML problem it is."
+            question: "Is your problem classification or regression?"
+            problematic:
+              type: concept_discrimination
+              prompt: "Goal: distinguish classification (category) vs regression (number)."
+              expected_format: "2 sentences (1 for each) + 2 examples (1 of each)"
+              rubric:
+                must_include:
+                  - "classification => label/category"
+                  - "regression => numeric value"
+                common_mistakes:
+                  - "saying 'classification = predicting a number of classes'"
+                  - "giving a regression example that is actually a 0/1-coded class without explaining"
+                  - "answering without examples"
+              reactivity:
+                if_missing_key_point: "help"
+                if_confused_or_wrong: "critic"
+                if_ok: "builder"
+              questions:
+                - id: q1_def_cls
+                  q: "In your own words: what kind of output does a classification model produce, and why is it not a 'number answer'?"
+                  tags: ["definition", "classification"]
+                - id: q2_def_reg
+                  q: "In your own words: what kind of output does a regression model produce, and what makes it different from choosing a category?"
+                  tags: ["definition", "regression"]
+                - id: q3_examples_mix
+                  q: "Pick two everyday problems: one that must end in a category, and one that must end in a number. What is the output in each case?"
+                  tags: ["examples"]
+
+          - id: ai_cls_002
+            title: "Quick decision (mini quiz)"
+            level: very_beginner
+            domain: ai
+            story: "You want to decide fast: category or number?"
+            question: "For each case, say: classification or regression (and why in 5 words)."
+            problematic:
+              type: micro_quiz
+              prompt: "Goal: answer quickly + justify."
+              expected_format: "For each item: (type) + (mini-justification)"
+              rubric:
+                must_include:
+                  - "a short justification"
+                common_mistakes:
+                  - "answering without justification"
+                  - "confusing 'minutes' (number) with a class"
+              reactivity:
+                if_no_justification: "critic"
+                if_some_wrong: "help"
+                if_ok: "builder"
+              questions:
+                - id: q1_spam
+                  q: "If the output choices are only 'spam' or 'not spam', what does that tell you about the kind of prediction—and why?"
+                  tags: ["quiz", "classification"]
+                - id: q2_price
+                  q: "If you predict a house price in dollars, what type of task is it—and what clue in the question makes it obvious?"
+                  tags: ["quiz", "regression"]
+                - id: q3_disease
+                  q: "If you predict 'sick' vs 'not sick', what is the model really deciding—and what is the output space?"
+                  tags: ["quiz", "classification"]
+                - id: q4_time
+                  q: "If you predict travel time in minutes, what is the output’s nature—and why does that push you toward one task type?"
+                  tags: ["quiz", "regression"]
+                - id: q5_rating
+                  q: "A 1–5 star rating: is it closer to categories or numbers? What changes depending on how you plan to use the result?"
+                  tags: ["quiz", "edge_case"]
+
+          - id: ai_cls_003
+            title: "Defining classes (labels)"
+            level: very_beginner
+            domain: ai
+            story: "You must choose the categories to predict."
+            question: "What are the classes and how do you define them cleanly?"
+            problematic:
+              type: concept_definition
+              prompt: "Goal: define a class + handle ambiguous cases."
+              expected_format: "List of labels + 1 ambiguous case + 1 reason"
+              rubric:
+                must_include:
+                  - "explicit labels"
+                  - "one ambiguous example"
+                  - "why ambiguity matters"
+                common_mistakes:
+                  - "defining overlapping labels"
+                  - "forgetting edge cases"
+              reactivity:
+                if_overlapping_labels: "critic"
+                if_missing_edge_case: "help"
+                if_ok: "builder"
+              questions:
+                - id: q1_labels
+                  q: "For 'spam / not spam', what exactly would each label mean in practice so two people would agree most of the time?"
+                  tags: ["labels"]
+                - id: q2_ambiguous
+                  q: "Describe one email that would make two humans disagree on 'spam vs not spam'. What detail causes the ambiguity?"
+                  tags: ["edge_cases"]
+                - id: q3_why_edge
+                  q: "What could go wrong if your training/testing data ignores ambiguous cases—both for learning and for evaluation?"
+                  tags: ["reasoning"]
+
+          - id: ai_cls_004
+            title: "Probabilities and threshold (no math)"
+            level: very_beginner
+            domain: ai
+            story: "A model can output a probability of 'spam'."
+            question: "What does '0.8' mean and how do you choose a threshold?"
+            problematic:
+              type: metric_intuition
+              prompt: "Goal: understand probability + threshold + tradeoff."
+              expected_format: "Simple meaning + threshold example + tradeoff"
+              rubric:
+                must_include:
+                  - "0.8 = estimated confidence/probability"
+                  - "threshold => decision rule"
+                  - "tradeoff false positives vs false negatives"
+                common_mistakes:
+                  - "thinking 0.8 = 80% sure in all cases"
+                  - "choosing a threshold without an objective"
+              reactivity:
+                if_confusion_about_prob: "help"
+                if_no_tradeoff: "critic"
+                if_ok: "builder"
+              questions:
+                - id: q1_prob_meaning
+                  q: "If a model outputs 'spam = 0.8', what do you think that number represents—and what does it NOT guarantee?"
+                  tags: ["probability", "intuition"]
+                - id: q2_threshold
+                  q: "If your goal is 'miss as little spam as possible', how would you move the threshold—and what tradeoff are you accepting?"
+                  tags: ["threshold", "tradeoff"]
+                - id: q3_fp_fn
+                  q: "Create one realistic false positive and one realistic false negative example in spam filtering—and explain why each is costly."
+                  tags: ["errors", "fp_fn"]
+
+          - id: ai_cls_005
+            title: "Evaluating a classifier (accuracy vs precision/recall)"
+            level: very_beginner
+            domain: ai
+            story: "You want to know if your model is good."
+            question: "Which metric fits the goal?"
+            problematic:
+              type: apply_to_context
+              prompt: "Goal: map business goal -> metric."
+              expected_format: "goal -> metric + explanation"
+              rubric:
+                must_include:
+                  - "accuracy useful if classes are balanced"
+                  - "precision/recall useful if errors are asymmetric"
+                  - "one justified choice"
+                common_mistakes:
+                  - "always choosing accuracy"
+                  - "not linking to the goal"
+              reactivity:
+                if_always_accuracy: "critic"
+                if_uncertain: "help"
+                if_ok: "builder"
+              questions:
+                - id: q1_accuracy_when
+                  q: "Imagine a dataset where one class is rare. How could a model look 'good' by accuracy while being useless?"
+                  tags: ["metrics", "intuition"]
+                - id: q2_metric_goal
+                  q: "If your priority is 'do not miss spam', which error worries you most—and which metric pushes that error down?"
+                  tags: ["precision", "recall", "goal"]
+                - id: q3_metric_goal2
+                  q: "If your priority is 'do not block normal emails', which error worries you most—and which metric pushes that error down?"
+                  tags: ["precision", "recall", "goal"]
+
+      # ==========================================================
+      # 2) REGRESSION
+      # ==========================================================
+      - id: reg_intro
+        title: "Regression (beginner)"
+        description: "Predict a number (e.g., price, temperature)."
+        missions:
+
+          - id: ai_reg_001
+            title: "What is regression?"
+            level: very_beginner
+            domain: ai
+            story: "You want to predict a numeric value."
+            question: "Regression: when and why?"
+            problematic:
+              type: concept_definition
+              prompt: "Goal: understand regression = predicting a number."
+              expected_format: "1 sentence + 3 examples + 1 counter-example"
+              rubric:
+                must_include:
+                  - "numeric output"
+                  - "3 examples"
+                  - "1 wrong target"
+                common_mistakes:
+                  - "giving a target that is a category"
+                  - "confusing 'price' with 'expensive/not expensive'"
+              reactivity:
+                if_missing_examples: "help"
+                if_wrong_target: "critic"
+                if_ok: "builder"
+              questions:
+                - id: q1_examples_numeric
+                  q: "Give 3 problems where the answer must be a number (not a label). For each one, what unit would you measure it in?"
+                  tags: ["examples"]
+                - id: q2_continuous_simple
+                  q: "Why do people say 'continuous value'? What does that allow you to express that categories cannot?"
+                  tags: ["concept"]
+                - id: q3_bad_target
+                  q: "Give 1 target that looks numeric but is actually a category in disguise. Why would that be misleading?"
+                  tags: ["mistakes"]
+
+          - id: ai_reg_002
+            title: "Regression error (very simple)"
+            level: very_beginner
+            domain: ai
+            story: "You compare a prediction to the true value."
+            question: "Compute and interpret an error."
+            problematic:
+              type: metric_intuition
+              prompt: "Goal: understand absolute error and what it means."
+              expected_format: "results + 1 interpretation sentence"
+              rubric:
+                must_include:
+                  - "absolute error = |y - y_hat|"
+                  - "interpretation in units"
+                common_mistakes:
+                  - "forgetting absolute value"
+                  - "giving a vague interpretation"
+              reactivity:
+                if_math_error: "help"
+                if_no_interpretation: "critic"
+                if_ok: "builder"
+              questions:
+                - id: q1_abs_err_1
+                  q: "True = 100, prediction = 90: how far off is the model, and what does that mean in real-world terms?"
+                  tags: ["metric_basic"]
+                - id: q2_abs_err_2
+                  q: "True = 100, prediction = 130: how far off is the model, and is the mistake 'bigger' or 'smaller' than in Q1? Why?"
+                  tags: ["metric_basic"]
+                - id: q3_why_easy
+                  q: "Why is absolute error easy for a non-technical person to understand? Mention units in your explanation."
+                  tags: ["intuition"]
+
+          - id: ai_reg_003
+            title: "Data: X and y (super simple)"
+            level: very_beginner
+            domain: ai
+            story: "You must separate inputs and the target."
+            question: "Identify X (features) and y (target)."
+            problematic:
+              type: feature_target
+              prompt: "Goal: understand features vs target + avoid target leakage."
+              expected_format: "3 features + y + 1 risk"
+              rubric:
+                must_include:
+                  - "X = characteristics"
+                  - "y = what you want to predict"
+                  - "explain 'target leakage' simply"
+                common_mistakes:
+                  - "putting y inside X"
+                  - "confusing 'feature' with 'label'"
+              reactivity:
+                if_leakage_confusion: "help"
+                if_put_y_in_x: "critic"
+                if_ok: "builder"
+              questions:
+                - id: q1_features
+                  q: "For house price prediction, list 3 inputs you could know before selling the house. Why are they reasonable predictors?"
+                  tags: ["features"]
+                - id: q2_target
+                  q: "In one clear sentence: what is the single thing you are trying to predict (y) in this task?"
+                  tags: ["target"]
+                - id: q3_leakage
+                  q: "What is an example of an input that secretly contains the answer (leakage)? Why would that make evaluation dishonest?"
+                  tags: ["leakage_basic"]
+
+          - id: ai_reg_004
+            title: "Regression metrics (MAE vs MSE) — intuition"
+            level: very_beginner
+            domain: ai
+            story: "You want to choose a simple metric."
+            question: "MAE or MSE: what's the difference (no formulas)?"
+            problematic:
+              type: concept_discrimination
+              prompt: "Goal: understand MAE vs MSE and their effect."
+              expected_format: "difference + when to use + one example"
+              rubric:
+                must_include:
+                  - "MAE penalizes errors more evenly"
+                  - "MSE penalizes big errors much more"
+                  - "an example situation"
+                common_mistakes:
+                  - "saying they are identical"
+                  - "not linking to big errors"
+              reactivity:
+                if_unclear: "help"
+                if_wrong: "critic"
+                if_ok: "builder"
+              questions:
+                - id: q1_mae_mse_diff
+                  q: "Without formulas: how do MAE and MSE behave differently when errors get large?"
+                  tags: ["metrics", "intuition"]
+                - id: q2_outliers
+                  q: "If big mistakes are unacceptable, which metric would you choose—and what kind of behavior are you encouraging?"
+                  tags: ["outliers", "choice"]
+                - id: q3_use_case
+                  q: "Describe one situation where you’d prefer a metric that treats all errors more evenly. Why?"
+                  tags: ["examples"]
+
+      # ==========================================================
+      # 3) DATA & VALIDATION (shared)
+      # ==========================================================
+      - id: data_intro
+        title: "Data & validation (shared)"
+        description: "Understand train/test, overfitting, generalization."
+        missions:
+
+          - id: ai_data_001
+            title: "Train / Test (super simple)"
+            level: very_beginner
+            domain: ai
+            story: "You want to check if your model works on new data."
+            question: "Why split train and test?"
+            problematic:
+              type: concept_definition
+              prompt: "Goal: understand generalization."
+              expected_format: "1 sentence + 1 analogy + 1 risk"
+              rubric:
+                must_include:
+                  - "test = never-seen data"
+                  - "avoid cheating / overfitting"
+                common_mistakes:
+                  - "using test to tune the model"
+              reactivity:
+                if_confused: "help"
+                if_wrong: "critic"
+                if_ok: "builder"
+              questions:
+                - id: q1_why_split
+                  q: "If a model performs well on data it already saw, what question does that NOT answer about real life?"
+                  tags: ["generalization"]
+                - id: q2_analogy
+                  q: "Give an analogy (exam/sport/driving) that explains why you must test on 'new situations'."
+                  tags: ["analogy"]
+                - id: q3_cheating
+                  q: "What is the 'cheating' effect of looking at the test set too early, and how can that fool you?"
+                  tags: ["leakage_basic"]
+
+          - id: ai_data_002
+            title: "Overfitting — intuition"
+            level: very_beginner
+            domain: ai
+            story: "Your model is good on train but bad on test."
+            question: "What is happening and what to do (no technical details)?"
+            problematic:
+              type: debug_reasoning
+              prompt: "Goal: recognize overfitting + simple actions."
+              expected_format: "symptom + cause + 2 simple fixes"
+              rubric:
+                must_include:
+                  - "good train / bad test = overfitting"
+                  - "2 actions (more data, simpler model, regularization, etc.)"
+                common_mistakes:
+                  - "saying it is necessarily a bug"
+              reactivity:
+                if_no_solution: "help"
+                if_wrong_diagnosis: "critic"
+                if_ok: "builder"
+              questions:
+                - id: q1_define_overfit
+                  q: "If a model is great on training but poor on test, what does that suggest it learned—and what did it fail to learn?"
+                  tags: ["overfitting"]
+                - id: q2_symptom
+                  q: "What pattern would you expect to see when comparing training performance vs test performance?"
+                  tags: ["diagnosis"]
+                - id: q3_fix
+                  q: "Give 2 simple ways to reduce overfitting, and explain the intuition behind each (no technical details)."
+                  tags: ["solutions"]
+
+      # ==========================================================
+      # 4) MINI-PROJECT (integration)
+      # ==========================================================
+      - id: mini_project
+        title: "Mini-project (integration)"
+        description: "Apply everything: problem type, X/y, split, metric."
+        missions:
+
+          - id: ai_mini_001
+            title: "Choose the right setup (concrete case)"
+            level: very_beginner
+            domain: ai
+            story: "You receive an idea: 'predict…'. You must frame the ML problem."
+            question: "Describe the task type and how you would evaluate it."
+            problematic:
+              type: apply_to_context
+              prompt: "Goal: frame an ML problem in 6 lines."
+              expected_format: "Type + y + X + split + metric + risk"
+              rubric:
+                must_include:
+                  - "Type (classification/regression)"
+                  - "y clearly defined"
+                  - "3 plausible X (features)"
+                  - "train/test"
+                  - "1 metric"
+                  - "1 risk (bias, leakage, insufficient data)"
+                common_mistakes:
+                  - "vague target"
+                  - "features impossible to obtain"
+                  - "no metric"
+              reactivity:
+                if_target_unclear: "help"
+                if_wrong_type: "critic"
+                if_ok: "builder"
+              questions:
+                - id: q1_pick_case
+                  q: "Choose one case (A) spam, (B) house price, (C) travel time. What makes this case interesting or tricky?"
+                  tags: ["choice"]
+                - id: q2_define_target
+                  q: "Define the target y so clearly that two people would label it the same way. What exactly counts as 'the answer'?"
+                  tags: ["target"]
+                - id: q3_define_features
+                  q: "List 3 features X you could realistically collect. For each, explain how it could influence y."
+                  tags: ["features"]
+                - id: q4_split
+                  q: "How would you split train/test so the test represents the real world? What would be a bad split and why?"
+                  tags: ["validation"]
+                - id: q5_metric
+                  q: "Which metric matches your real goal for this case, and which mistake are you trying hardest to avoid?"
+                  tags: ["metrics", "reasoning"]
+                - id: q6_risk
+                  q: "Name one risk (bias/leakage/too little data). What would you change to reduce that risk?"
+                  tags: ["risk", "mitigation"]

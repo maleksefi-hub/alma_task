@@ -1,0 +1,8 @@
+# .streamlit/config.toml
+[server]
+# Augmenter la limite de taille des messages WebSocket
+maxMessageSize = 500  # en MB, mettez 500 ou plus selon vos besoins
+
+[logger]
+# Optionnel : réduire le niveau de log pour éviter l'accumulation
+level = "warning"
