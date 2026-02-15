@@ -39,7 +39,7 @@ ALMA is a learning coach that guides users through **missions** (structured lear
 
 ### 1) Clone and create a virtualenv
 ```bash
-git clone https://github.com/maleksefi-hub/alma_task.git
+git clone git@github.com:maleksefi-hub/alma_task.git
 cd alma_task
 
 python -m venv venv
@@ -71,7 +71,7 @@ Name: alma-streamlit
 Role/Scope: Read (sufficient for API calls)
 
 Click Create and copy the token immediately
-⚠️ You may not be able to see it again.
+ You may not be able to see it again.
 
 Environment Variables
 Recommended: put secrets in .env (never in code).
@@ -92,7 +92,6 @@ HF_MODEL="meta-llama/Llama-3.1-8B-Instruct:novita" \
 HF_BASE_URL="https://router.huggingface.co/v1" \
 HF_MAX_TOKENS="900" \
 streamlit run streamlit_app.py
-✅ Never commit tokens in scripts, READMEs, or logs.
 
 Run the App
 streamlit run streamlit_app.py
